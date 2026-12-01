@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>VibeStock — админка</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff7f0;color:#1d1a17;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+.top{background:#fff;border-bottom:1px solid #f1e2d4;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;font-size:20px}.logo b{color:#ff6a00}
+main{max-width:1100px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid #f1e2d4;border-radius:16px;padding:18px;margin-bottom:18px;overflow-x:auto}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;font-weight:600;transition:.15s}button:hover{filter:brightness(.95)}
+.pri{background:#ff6a00;color:#fff}.sec{background:#ffe9d6;color:#ff6a00}.dan{background:#fee2e2;color:#dc2626}
+input,textarea,select{width:100%;padding:10px 12px;border:2px solid #f1e2d4;border-radius:10px;font:inherit;background:#fff;color:inherit}
+input:focus,textarea:focus{outline:0;border-color:#ff6a00}
+label{display:block;font-size:13px;font-weight:600;color:#7a6f66}label input,label textarea{margin-top:4px;font-weight:400}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 8px;border-bottom:1px solid #f1e2d4;text-align:left;vertical-align:middle;font-size:14px}
+.th{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#lg{max-width:380px;margin:12vh auto;display:grid;gap:12px}
+.ov{position:fixed;inset:0;background:rgba(20,10,0,.5);display:flex;justify-content:center;align-items:flex-start;padding:16px;overflow-y:auto;z-index:20}
+.fm{background:#fff;border-radius:20px;padding:22px;width:min(640px,100%);display:grid;gap:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:#dc2626;font-size:13px;min-height:16px}
+#pv{width:90px;height:90px;border-radius:14px;background:#ffe9d6 center/cover;display:grid;place-items:center;color:#7a6f66;font-size:12px}
+.tabs button{background:transparent;color:#7a6f66}.tabs .on{background:#ff6a00;color:#fff}
+@media(max-width:560px){.g2{grid-template-columns:1fr}}
+</style>
+<script src="/index-e49610eb.js"></script>
+</head><body>
+<div id="lg" class="card" hidden>
+<div class="logo">Vibe<b>Stock</b> · админка</div>
+<input id="le" type="email" placeholder="Email администратора" autocomplete="username">
+<input id="lp" type="password" placeholder="Пароль" autocomplete="current-password">
+<div class="err" id="lerr"></div><button class="pri" id="li">Войти</button>
+</div>
+
+<div id="ap" hidden>
+<div class="top"><div class="logo">Vibe<b>Stock</b> · админка</div><div><a href="/" target="_blank" style="color:#ff6a00;margin-right:14px">Открыть сайт</a><button class="sec" id="lo">Выйти</button></div></div>
+<main>
+<div class="tabs row" style="justify-content:flex-start;margin-bottom:12px"><button class="on" data-t="t1">Товары</button><button data-t="t2">Заказы</button></div>
+<div class="card" id="t1"><div class="row" style="margin-bottom:10px"><h2 style="margin:0">Товары</h2><button class="pri" id="add">+ Добавить товар</button></div>
+<table><tbody id="pl"></tbody></table></div>
+<div class="card" id="t2" hidden><h2 style="margin-top:0">Заказы</h2><table><thead><tr><th>№</th><th>Дата</th><th>Email</th><th>Состав</th><th>Сумма</th></tr></thead><tbody id="ol"></tbody></table><p style="color:#7a6f66;font-size:13px">Статус «pending» — заказ создан, оплата в этой версии не проверяется автоматически.</p></div>
+</main></div>
+
+<div class="ov" id="fo" hidden><div class="fm">
+<div class="row"><h2 style="margin:0" id="ft">Товар</h2><button class="sec" id="fx">✕</button></div>
+<div class="g2"><label>Название<input id="f_name" maxlength="80"></label><label>Категория<input id="f_cat" list="cl" maxlength="30"></label></div>
+<datalist id="cl"></datalist>
+<label>Короткое описание (под названием)<input id="f_short" maxlength="100"></label>
+<label>Описание<textarea id="f_desc" rows="4"></textarea></label>
+<label>Условия<textarea id="f_terms" rows="4"></textarea></label>
+<div class="g2"><label>Цена, USDT<input id="f_price" type="number" min="0" step="0.01"></label><label>Старая цена (для скидки)<input id="f_old" type="number" min="0" step="0.01"></label></div>
+<div class="g2"><label>Бейдж (Хит, −30%…)<input id="f_tag" maxlength="16"></label><label>Буква/значок<input id="f_letter" maxlength="3"></label></div>
+<div class="g2"><label>Цвет карточки<input id="f_color" type="color"></label><label style="display:flex;gap:8px;align-items:center;margin-top:22px"><input id="f_active" type="checkbox" style="width:auto;margin:0"> Показывать на сайте</label></div>
+<div class="row" style="justify-content:flex-start"><div id="pv">нет фото</div><div><input id="f_file" type="file" accept="image/png,image/jpeg,image/webp"><button class="dan" id="rm" style="margin-top:6px">Убрать фото</button></div></div>
+<div class="err" id="ferr"></div><button class="pri" id="sv">Сохранить</button>
+</div></div>
+
+<script>
+var $=function(i){return document.getElementById(i)},L=[],cur=null,img='';
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+function api(u,m,b){return fetch(u,{method:m||'GET',headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})}
+function show(a){$('lg').hidden=a;$('ap').hidden=!a}
+function load(){api('/api/admin/products').then(function(d){L=d;draw()});api('/api/admin/orders').then(function(d){$('ol').innerHTML=d.map(function(o){return '<tr><td>'+o.no+'</td><td>'+esc(o.date.slice(0,16).replace('T',' '))+'</td><td>'+esc(o.email)+'</td><td>'+o.items.map(function(i){return esc(i.name)+' ×'+i.qty}).join(', ')+'</td><td><b>'+o.total+' USDT</b></td></tr>'}).join('')||'<tr><td colspan="5">Пока нет заказов</td></tr>'})}
+function draw(){
+$('pl').innerHTML=L.map(function(p){return '<tr><td><div class="th" style="background:'+(p.image?'url('+p.image+') center/cover':esc(p.color))+'">'+(p.image?'':esc(p.letter))+'</div></td><td><b>'+esc(p.name)+'</b><br><small>'+esc(p.cat)+' · '+esc(p.short)+'</small></td><td><b>'+p.price+' USDT</b></td><td>'+(p.active?'✅ на сайте':'⛔ скрыт')+'</td><td style="white-space:nowrap"><button class="sec" data-e="'+p.id+'">Изменить</button> <button class="dan" data-d="'+p.id+'">Удалить</button></td></tr>'}).join('');
+var c={};L.forEach(function(p){c[p.cat]=1});$('cl').innerHTML=Object.keys(c).map(function(k){return '<option value="'+esc(k)+'">'}).join('')}
+var F=['name','cat','short','desc','terms','price','old','tag','letter','color'];
+function pv(){$('pv').style.backgroundImage=img?'url('+img+')':'none';$('pv').textContent=img?'':'нет фото'}
+function ed(id){
+cur=id;var p=L.filter(function(x){return x.id==id})[0]||{price:0,old:0,color:'#ff6a00',letter:'★',active:true};
+F.forEach(function(k){$('f_'+k).value=p[k]==null?'':p[k]});$('f_active').checked=p.active!==false;img=p.image||'';pv();
+$('ft').textContent=id?'Редактирование':'Новый товар';$('ferr').textContent='';$('fo').hidden=false}
+document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+if(t.id=='add')ed(null);
+if(t.dataset.e)ed(t.dataset.e);
+if(t.dataset.d&&confirm('Удалить товар безвозвратно?'))api('/api/admin/products/'+t.dataset.d,'DELETE').then(load);
+if(t.id=='fx')$('fo').hidden=true;
+if(t.id=='rm'){img='';pv()}
+if(t.dataset.t){['t1','t2'].forEach(function(k){$(k).hidden=k!=t.dataset.t});document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b==t)})}
+if(t.id=='sv'){var b={id:cur,image:img,active:$('f_active').checked};F.forEach(function(k){b[k]=$('f_'+k).value});
+if(!b.name.trim()){$('ferr').textContent='Введите название';return}
+api('/api/admin/products','POST',b).then(function(){$('fo').hidden=true;load()}).catch(function(){$('ferr').textContent='Не удалось сохранить'})}
+if(t.id=='lo')api('/api/admin/logout','POST').then(function(){show(false)});
+if(t.id=='li')api('/api/admin/login','POST',{email:$('le').value,password:$('lp').value}).then(function(){$('lp').value='';show(true);load()}).catch(function(x){$('lerr').textContent=x.error=='locked'?'Слишком много попыток, подождите 15 минут':'Неверный email или пароль'})});
+$('lp').addEventListener('keydown',function(e){if(e.key=='Enter')$('li').click()});
+$('f_file').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();
+r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+api('/api/admin/upload','POST',{data:c.toDataURL('image/jpeg',.85)}).then(function(j){img=j.url;pv()}).catch(function(){$('ferr').textContent='Не удалось загрузить фото'})};im.src=r.result};r.readAsDataURL(f)});
+api('/api/admin/me').then(function(){show(true);load()}).catch(function(){show(false)});
+</script></body></html>
